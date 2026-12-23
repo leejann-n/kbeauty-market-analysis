@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기능성 화장품 보고 대시보드 | K-Beauty Market Analysis</title>
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--sub:#5f5f5f;--line:#e4e4e4;--axis:#b5b5b5;--s1:#257de0;--s2:#f47230;--s3:#00b894}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--sub:#a6a6a6;--line:#333;--axis:#666;--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all}
+main{max-width:1160px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:1.5rem;margin:0 0 4px;letter-spacing:-.01em}h2{font-size:1.05rem;margin:0 0 4px}
+p{margin:4px 0}.small{font-size:.8125rem;color:var(--sub)}a{color:inherit;text-underline-offset:3px}
+.filters{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;padding:14px 0;margin:12px 0 8px;border-bottom:1px solid var(--line)}
+label{font-size:.8125rem;color:var(--sub);display:grid;gap:3px}
+select,button{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--axis);border-radius:8px;padding:7px 10px;min-height:40px}
+button{cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0 28px;margin:16px 0 28px}
+.kpis div{padding:8px 0}.kpis b{display:block;font-size:1.75rem;line-height:1.25;font-weight:650}.kpis span{font-size:.8125rem;color:var(--sub)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:40px 36px}.grid>section{min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8125rem;color:var(--sub);margin:4px 0}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px}
+.plot{position:relative}.plot svg{display:block;width:100%}svg text{fill:var(--sub);font-size:12px}svg text.v{fill:var(--ink);font-weight:600}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:.8125rem;white-space:nowrap}.tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+details{font-size:.8125rem;margin-top:6px}summary{cursor:pointer;color:var(--sub)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.875rem;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}th{font-weight:600;white-space:nowrap}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+@media (max-width:760px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.filters{position:static}.filters label{flex:1 1 40%}.filters select{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<h1>기능성 화장품 보고 대시보드</h1>
+<p class="small">식약처 보고 데이터, 2014년 ~ 2026년 12월 22일. 보고 건수는 매출이나 신제품 수가 아닙니다. <a href="index.html">분석 리포트 읽기</a></p>
+<div class="filters">
+<label>기능<select id="fn"><option value="0">전체</option><option value="1">미백</option><option value="2">주름 개선</option><option value="4">자외선 차단</option><option value="8">염모·탈색</option><option value="16">탈모 완화</option></select></label>
+<label>업체 구분<select id="kind"><option value="all">전체</option><option value="new">그해 처음 보고</option><option value="old">기존 업체</option></select></label>
+<label>업체 규모(그해 전체 보고)<select id="size"><option value="all">전체</option><option value="1">1~5건</option><option value="2">6~20건</option><option value="3">21건 이상</option></select></label>
+<label>수입 여부<select id="imp"><option value="all">전체</option><option value="0">국내 제조</option><option value="1">수입</option></select></label>
+<label>기준 연도<select id="year"></select></label>
+<button id="reset" type="button">초기화</button>
+</div>
+<div class="kpis" aria-live="polite" id="kpis"></div>
+<div class="grid">
+<section><h2>보고 건수</h2><div id="d1"></div></section>
+<section><h2>보고 업체 수</h2><div id="d2"></div></section>
+<section><h2>상위 10개 업체의 비중 (%)</h2><div id="d3"></div></section>
+<section><h2 id="topt"></h2><div class="scroll" id="top"></div></section>
+</div>
+<section style="margin-top:48px"><h2>제품명 속 단어 (제품명 1,000개당)</h2>
+<p class="small">단어 세 개를 골라 비교하세요. 위 필터는 적용되지 않습니다. 이름에 단어가 있다는 것이 그 성분이 들어 있다는 뜻은 아닙니다.</p>
+<div class="pick" id="pick"></div><div id="d4"></div></section>
+</main>
+<script>
+const D = /*DATA*/null;
+/*CHART*/
+const $ = (id) => document.getElementById(id), C = D.cube, YEARS = Array.from({ length: 13 }, (_, i) => 2014 + i), W = 5;
+const total = new Map();
+for (let i = 0; i < C.rows.length; i += W) { const k = C.rows[i] * 100 + C.rows[i + 1] - 2000; total.set(k, (total.get(k) || 0) + C.rows[i + 4]); }
+YEARS.slice().reverse().forEach((y) => $("year").append(new Option(y === 2026 ? "2026 (12/22까지)" : y, y)));
+
+function nice(max) { const p = 10 ** Math.floor(Math.log10(max || 1)); const s = [1, 2, 2.5, 5, 10].map((v) => v * p).find((v) => v * 5 >= max * 1.08 && v >= 1 / 5) || p * 10; const step = Math.max(1, s); return { step, max: step * Math.max(1, Math.ceil(max * 1.08 / step)) }; }
+function render() {
+  const fn = +$("fn").value, kind = $("kind").value, size = $("size").value, imp = $("imp").value, year = +$("year").value;
+  const by = new Map(YEARS.map((y) => [y, new Map()])), R = C.rows;
+  for (let i = 0; i < R.length; i += W) {
+    const co = R[i], y = R[i + 1], isNew = C.first[co] === y, t = total.get(co * 100 + y - 2000);
+    if ((fn && !(R[i + 2] & fn)) || (imp !== "all" && +imp !== R[i + 3]) || (kind === "new" && !isNew) || (kind === "old" && isNew)) continue;
+    if (size !== "all" && size !== (t <= 5 ? "1" : t <= 20 ? "2" : "3")) continue;
+    const m = by.get(y); m.set(co, (m.get(co) || 0) + R[i + 4]);
+  }
+  const rows = YEARS.map((y) => {
+    const e = [...by.get(y)].sort((a, b) => b[1] - a[1]), reports = e.reduce((s, x) => s + x[1], 0), fresh = e.filter((x) => C.first[x[0]] === y).length;
+    return { year: y, reports, companies: e.length, fresh, old: e.length - fresh, top10: reports ? +(100 * e.slice(0, 10).reduce((s, x) => s + x[1], 0) / reports).toFixed(1) : 0, e };
+  });
+  const cur = rows.find((r) => r.year === year), prev = rows.find((r) => r.year === year - 1);
+  const pct = (a, b) => b ? `${year - 1}년${year === 2026 ? " 전체" : ""}보다 ${a >= b ? "+" : ""}${(100 * a / b - 100).toFixed(1)}%` : "비교할 전년 값 없음";
+  const partial = year === 2026 ? " (12/22까지)" : "";
+  $("kpis").replaceChildren(...[[fmt(cur.reports) + "건", `${year}년 보고${partial}. ${pct(cur.reports, prev?.reports)}`], [fmt(cur.companies) + "곳", `보고 업체. ${pct(cur.companies, prev?.companies)}`],
+    [cur.companies ? (cur.reports / cur.companies).toFixed(1) + "건" : "-", "업체당 보고"], [cur.reports ? cur.top10 + "%" : "-", "상위 10개 업체 비중"]].map(([a, b]) => { const d = H("div"); d.append(H("b", "", a), H("span", "", b)); return d; }));
+  chart("d1", { type: "bar", rows, ...nice(Math.max(...rows.map((r) => r.reports))), marks: [year], label: "연도별 보고 건수", series: [{ k: "reports", name: "보고", c: "--s1" }] });
+  chart("d2", { type: "bar", rows, ...nice(Math.max(...rows.map((r) => r.companies))), marks: [year], label: "연도별 보고 업체 수", series: [{ k: "old", name: "기존 업체", c: "--s1" }, { k: "fresh", name: "그해 처음 보고", c: "--s2" }] });
+  chart("d3", { type: "line", rows, ...nice(Math.max(...rows.map((r) => r.top10))), unit: "%", label: "상위 10개 업체 비중", series: [{ k: "top10", name: "상위 10개 업체", c: "--s1" }] });
+  $("topt").textContent = `${year}년에 많이 보고한 업체`;
+  const t = H("table"), hr = t.createTHead().insertRow(), tb = t.createTBody();
+  ["업체", "보고", "비중"].forEach((h) => { const th = H("th", "", h); th.scope = "col"; hr.append(th); });
+  cur.e.slice(0, 10).forEach(([co, n]) => { const r = tb.insertRow(); [C.names[co], fmt(n), (100 * n / cur.reports).toFixed(1) + "%"].forEach((v) => { r.insertCell().textContent = v; }); });
+  $("top").replaceChildren(cur.e.length ? t : H("p", "small", "조건에 맞는 보고가 없습니다."));
+}
+["fn", "kind", "size", "imp", "year"].forEach((id) => $(id).addEventListener("change", render));
+$("reset").addEventListener("click", () => { ["fn", "kind", "size", "imp", "year"].forEach((id) => { $(id).selectedIndex = 0; }); render(); });
+
+const words = Object.keys(D.words[0]).filter((k) => k !== "year"), picks = ["PDRN", "시카", "달팽이"].map((w, i) => { const s = H("select"); s.setAttribute("aria-label", `단어 ${i + 1}`); words.forEach((k) => s.append(new Option(k, k))); s.value = w; s.addEventListener("change", wordChart); $("pick").append(s); return s; });
+function wordChart() {
+  const chosen = [...new Set(picks.map((s) => s.value))];
+  chart("d4", { type: "line", rows: D.words, ...nice(Math.max(...D.words.flatMap((r) => chosen.map((w) => r[w])))), label: "제품명 1,000개당 단어 등장 수", series: chosen.map((w, i) => ({ k: w, name: w, c: ["--s1", "--s2", "--s3"][picks.findIndex((s) => s.value === w)], quiet: true })) });
+}
+render(); wordChart();
+</script>
+</body>
+</html>
