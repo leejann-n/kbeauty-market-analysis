@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기능성 화장품 보고 13년 분석 | K-Beauty Market Analysis</title>
+<meta name="description" content="식약처 기능성화장품 보고 데이터 약 20만 건으로 본 시장 흐름과 업체 집중도">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#191919;--sub:#5f5f5f;--line:#e4e4e4;--axis:#b5b5b5;--s1:#257de0;--s2:#f47230;--s3:#00b894;--note:#f5f6f8}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#191919;--ink:#efefef;--sub:#a6a6a6;--line:#333;--axis:#666;--s1:#338ced;--s2:#e76624;--s3:#00a888;--note:#232323}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:760px;margin:0 auto;padding:56px 20px 80px}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);line-height:1.35;margin:0 0 14px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:1.4rem;line-height:1.45;margin:64px 0 10px;letter-spacing:-.01em;text-wrap:balance}
+h3{font-size:1rem;margin:28px 0 2px}
+p{margin:10px 0}.sub{color:var(--sub)}.small{font-size:.875rem;color:var(--sub)}
+.key{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--line)}
+.key li{display:grid;grid-template-columns:12.5rem 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.key b{font-size:1.5rem;line-height:1.2;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.875rem;color:var(--sub);margin:4px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.plot{position:relative;outline-offset:4px}.plot svg{display:block;width:100%}
+svg text{fill:var(--sub);font-size:12px}svg text.v{fill:var(--ink);font-weight:600}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--bg);border:1px solid var(--axis);border-radius:8px;padding:8px 10px;font-size:.8125rem;line-height:1.5;white-space:nowrap}
+.tip i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+details{margin:8px 0 0;font-size:.875rem}summary{cursor:pointer;color:var(--sub)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.875rem;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-weight:600}
+.check{background:var(--note);border-radius:10px;padding:14px 18px;margin:20px 0}.check p{margin:4px 0}
+a{color:inherit;text-underline-offset:3px}
+@media (max-width:520px){.key li{grid-template-columns:1fr;gap:2px}}
+</style>
+</head>
+<body>
+<main>
+<h1>기능성 화장품 보고가 3년 새 57% 늘었다. 회사마다 더 낸 게 아니라, 회사가 늘었다</h1>
+<p class="sub">식약처 기능성화장품 보고 데이터 199,312건을 정제해 2014년부터 2026년 12월 22일까지의 흐름을 분석했습니다.</p>
+
+<ul class="key">
+<li><b>+57.0%</b><span>같은 기간(1/1~12/22) 보고 건수, 2023년 14,826건 → 2026년 23,279건. 가장 많이 보고한 아모레퍼시픽을 빼도 +58.1%입니다.</span></li>
+<li><b>2,594 → 4,089</b><span>한 해에 보고한 업체 수. 업체당 보고는 5.8건에서 5.7건으로 거의 그대로입니다.</span></li>
+<li><b>23.0% → 13.3%</b><span>상위 10개 업체의 비중, 2014년 → 2026년. 보고는 더 많은 업체로 흩어졌습니다.</span></li>
+</ul>
+
+<h2>1. 2017년의 급증은 제도 변화였고, 진짜 증가는 2023년부터다</h2>
+<p>전체 건수만 보면 2017년에 34% 뛴 것처럼 보입니다. 하지만 2017년 5월 30일 염모제, 탈모 완화, 여드름 완화, 제모 제품이 <a href="https://mfds.go.kr/brd/m_875/view.do?seq=37093">의약외품에서 기능성화장품으로 넘어온 영향</a>입니다. 원래 있던 미백·주름·자외선 제품은 그해 오히려 3% 줄었습니다.</p>
+<p>이 3대 기능은 2016년부터 2022년까지 1만 건 안팎에 머물다가, 2023년부터 해마다 늘어 2026년 19,051건이 됐습니다.</p>
+<h3>연도별 보고 건수</h3>
+<div id="c1"></div>
+<p class="small">2026년은 12월 22일까지입니다. 분류하지 못한 218건(0.1%)은 차트에서 뺐습니다.</p>
+
+<h2>2. 미백 비중이 커졌지만, 한 회사의 영향을 빼면 기준에 못 미친다</h2>
+<p>결과를 보기 전에 "최근 3년과 그 전 3년의 비중 차이가 5%p 이상이면 커졌다"고 정했습니다. 기준을 넘은 것은 미백뿐이었습니다(56.2% → 61.8%, +5.6%p). 주름 개선은 +3.4%p, 자외선 차단은 -0.3%p였습니다.</p>
+<h3>기능별 비중 (%)</h3>
+<div id="c2"></div>
+<p class="small">한 제품에 기능이 여러 개면 각각 세어 합이 100%를 넘습니다. 2017년의 하락은 염모제 등이 새로 들어와 분모가 커진 결과입니다.</p>
+<div class="check"><p><strong>한 회사를 빼고 다시 확인</strong></p>
+<p>2026년 1월 보고 2,812건 중 766건이 아모레퍼시픽 한 곳에서 나왔습니다. 이 회사를 빼면 미백의 증가 폭은 +4.8%p로 기준에 못 미칩니다. 그래서 "미백이 커지는 추세"라고 단정하지 않습니다.</p></div>
+
+<h2>3. 늘어난 보고의 82%는 새 업체에서 왔다</h2>
+<p>2023년에서 2026년 사이 보고 건수는 54%, 보고 업체는 58% 늘었습니다. 업체당 보고 건수는 거의 그대로입니다. 늘어난 8,186건 중 6,749건을 2024년 이후 처음 나타난 업체가 냈습니다. 2026년에 보고한 업체 셋 중 하나(1,485곳)는 이 자료에 처음 나타난 업체입니다.</p>
+<h3>한 해에 보고한 업체 수</h3>
+<div id="c3"></div>
+<h3>상위 10개 업체의 보고 비중 (%)</h3>
+<div id="c4"></div>
+<p class="small">2026년에 비중이 다시 오른 것은 아모레퍼시픽(전체의 5.4%)의 영향이 큽니다.</p>
+<p>다만 많이 들어온 만큼 많이 멈춥니다. 2016~2025년에 처음 보고한 업체 중 <strong>다음 해에도 보고한 곳은 해마다 34~46%</strong>였습니다. 보고가 없다고 폐업했다는 뜻은 아닙니다.</p>
+
+<h2>4. 더 살펴본 것: 자외선 차단은 양보다 등급이 달라졌다</h2>
+<p>계획에 없던 탐색 분석입니다. 자외선 차단의 비중은 제자리지만, 그 안에서는 높은 등급이 기본이 됐습니다. 2026년 자외선 차단 보고의 69%가 SPF50+, 59%가 PA++++입니다.</p>
+<h3>자외선 차단 보고 중 최고 등급의 비중 (%)</h3>
+<div id="c5"></div>
+
+<h2>이 분석으로 말할 수 없는 것</h2>
+<ul>
+<li><strong>매출이나 판매량이 아닙니다.</strong> 같은 제품을 색상이나 제형별로 따로 보고하기도 해서, 신제품 수와도 다릅니다.</li>
+<li><strong>기능성 화장품 전체가 아닙니다.</strong> 식약처 심사를 받은 품목은 이 보고 자료에 없을 수 있습니다.</li>
+<li><strong>제도 영향이 섞였을 수 있습니다.</strong> 2025년 12월 <a href="https://cosmorning.com/mobile/article.html?no=51895">고형제의 미백·주름 자료 제출이 면제</a>됐습니다. 2026년 증가분 중 얼마가 이 영향인지는 나누지 못했습니다.</li>
+<li><strong>일부 행이 빠졌을 수 있습니다.</strong> 수집분에서 완전히 같은 행 484개를 제외했고, 보고번호가 없어 중복 보고인지 수집 중 겹친 것인지 구분하지 못했습니다.</li>
+</ul>
+
+<h2>데이터를 다룬 방법</h2>
+<ul>
+<li><strong>2014년부터 썼습니다.</strong> 2013년은 61%가 기능을 알 수 없고 1~2월에 보고가 몰려 있어 추세 비교에서 뺐습니다.</li>
+<li><strong>기능 유형은 두 칸을 합쳐 판정했습니다.</strong> 기능 이름 칸(EE_NAME)에는 자외선 차단, 탈모, 여드름이 아예 없습니다. 이 칸만 집계하면 2014년 이후 자외선 차단 41,807건이 통째로 사라집니다. 효능 문서 본문과 SPF 값을 함께 읽어 99.9%를 분류했습니다.</li>
+<li><strong>업체는 사업자등록번호로 묶었습니다.</strong> 이름으로 묶으면 상호가 바뀐 업체가 둘로 나뉩니다.</li>
+<li><strong>외부 수치와 비교했습니다.</strong> 같은 자료를 쓴 <a href="https://etoday.co.kr/news/view/2621603">이투데이 보도</a>와 1/1~8/10 건수를 견주면(보도의 2024·2025년 수치도 같은 기간으로 보고 비교) 이 분석이 1.5~3.1% 적습니다. 2025년 증가율은 15.0%로 같고, 2026년은 20.6%로 보도(22.6%)보다 낮습니다. 차이의 원인은 확인하지 못했습니다.</li>
+</ul>
+<p class="small">자료: 식품의약품안전처_기능성화장품 보고품목정보(<a href="https://www.data.go.kr/data/15095680/openapi.do">공공데이터포털</a>), 2026년 12월 23일 수집. 이재은, Claude Code 활용.</p>
+</main>
+<script>
+const D = /*DATA*/null;
+const NS = "http://www.w3.org/2000/svg", fmt = (n) => n.toLocaleString("ko-KR");
+const S = (tag, a, text) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; return e; };
+const H = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+function chart(id, o) {
+  const root = document.getElementById(id), rows = o.rows, unit = o.unit || "";
+  if (o.series.length > 1) {
+    const lg = H("div", "legend");
+    o.series.forEach((s) => { const sp = H("span"), i = H("i"); i.style.background = `var(${s.c})`; sp.append(i, s.name); lg.append(sp); });
+    root.append(lg);
+  }
+  const box = H("div", "plot"); box.tabIndex = 0; box.setAttribute("role", "img"); box.setAttribute("aria-label", o.label); root.append(box);
+  const tip = H("div", "tip"); tip.hidden = true;
+  let active = -1, width = 0;
+  function draw() {
+    const W = width = box.clientWidth, HT = 270, m = { l: 50, r: 40, t: 22, b: 26 }, pw = W - m.l - m.r, ph = HT - m.t - m.b;
+    const band = pw / rows.length, x = (i) => m.l + band * (i + .5), y = (v) => m.t + ph * (1 - v / o.max);
+    const svg = S("svg", { viewBox: `0 0 ${W} ${HT}`, height: HT, "aria-hidden": "true" });
+    for (let t = 0; t <= o.max; t += o.step) {
+      svg.append(S("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: t ? "var(--line)" : "var(--axis)" }), S("text", { x: m.l - 8, y: y(t) + 4, "text-anchor": "end" }, fmt(t)));
+    }
+    rows.forEach((r, i) => { if (band > 34 || (rows.length - 1 - i) % 2 === 0) svg.append(S("text", { x: x(i), y: HT - 6, "text-anchor": "middle" }, band > 34 ? r.year : `'${String(r.year).slice(2)}`)); });
+    const guide = S("line", { y1: m.t, y2: m.t + ph, stroke: "var(--axis)", visibility: "hidden" }); svg.append(guide);
+    if (o.type === "bar") {
+      const w = Math.min(24, band * .66);
+      rows.forEach((r, i) => {
+        let base = 0; const on = o.series.filter((s) => r[s.k] > 0);
+        on.forEach((s, j) => {
+          const top = y(base + r[s.k]), bottom = y(base) - (j ? 2 : 0), h = Math.max(1, bottom - top), q = j === on.length - 1 ? Math.min(4, h) : 0, L = x(i) - w / 2;
+          svg.append(S("path", { d: `M${L},${bottom}V${top + q}Q${L},${top} ${L + q},${top}H${L + w - q}Q${L + w},${top} ${L + w},${top + q}V${bottom}Z`, fill: `var(${s.c})` }));
+          base += r[s.k];
+        });
+        if ((band > 34 ? o.marks : o.marks.slice(-1)).includes(r.year)) svg.append(S("text", { x: x(i), y: y(base) - 7, "text-anchor": "middle", class: "v" }, fmt(base)));
+      });
+    } else {
+      o.series.forEach((s) => {
+        svg.append(S("path", { d: rows.map((r, i) => `${i ? "L" : "M"}${x(i)},${y(r[s.k])}`).join(""), fill: "none", stroke: `var(${s.c})`, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }));
+        const n = rows.length - 1, v = rows[n][s.k];
+        svg.append(S("circle", { cx: x(n), cy: y(v), r: 4.5, fill: `var(${s.c})`, stroke: "var(--bg)", "stroke-width": 2 }));
+        if (!s.quiet) svg.append(S("text", { x: x(n) + 9, y: y(v) + 4 + (s.dy || 0), class: "v" }, v.toFixed(1)));
+        if (o.first) svg.append(S("text", { x: x(0), y: y(rows[0][s.k]) - 9, "text-anchor": "middle", class: "v" }, rows[0][s.k].toFixed(1)));
+      });
+    }
+    box.replaceChildren(svg, tip);
+    show = (i) => {
+      active = i; tip.hidden = i < 0; guide.setAttribute("visibility", i < 0 ? "hidden" : "visible"); if (i < 0) return;
+      guide.setAttribute("x1", x(i)); guide.setAttribute("x2", x(i));
+      tip.replaceChildren(H("strong", "", `${rows[i].year}년${rows[i].year === 2026 ? " (12/22까지)" : ""}`));
+      o.series.forEach((s) => { const d = H("div"), c = H("i"); c.style.background = `var(${s.c})`; d.append(c, `${s.name} ${fmt(rows[i][s.k])}${unit}`); tip.append(d); });
+      tip.style.left = Math.max(0, Math.min(W - tip.offsetWidth, x(i) + (x(i) > W / 2 ? -tip.offsetWidth - 10 : 10))) + "px";
+    };
+    at = (px) => Math.max(0, Math.min(rows.length - 1, Math.floor((px - m.l) / band)));
+  }
+  let show, at; draw();
+  const move = (e) => show(at(e.clientX - box.getBoundingClientRect().left));
+  box.addEventListener("pointermove", move); box.addEventListener("pointerdown", move);
+  box.addEventListener("pointerleave", () => show(-1)); box.addEventListener("blur", () => show(-1));
+  box.addEventListener("keydown", (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); show(Math.max(0, Math.min(rows.length - 1, active < 0 ? rows.length - 1 : active + d))); } });
+  new ResizeObserver(() => { if (box.clientWidth !== width) draw(); }).observe(box);
+  const det = H("details"), sc = H("div", "scroll"), t = H("table"), hr = t.createTHead().insertRow(), tb = t.createTBody();
+  det.append(H("summary", "", "표로 보기")); ["연도", ...o.series.map((s) => s.name)].forEach((h) => { const th = H("th", "", h); th.scope = "col"; hr.append(th); });
+  rows.forEach((r) => { const tr = tb.insertRow(); tr.insertCell().textContent = r.year; o.series.forEach((s) => { tr.insertCell().textContent = fmt(r[s.k]) + unit; }); });
+  sc.append(t); det.append(sc); root.append(det);
+}
+chart("c1", { type: "bar", rows: D.q1_yearly_reports, max: 25000, step: 5000, marks: [2016, 2017, 2022, 2026], label: "연도별 보고 건수. 미백·주름·자외선은 2022년 10,636건에서 2026년 19,051건으로 늘었다.",
+  series: [{ k: "core", name: "미백·주름·자외선", c: "--s1" }, { k: "added_2017", name: "2017년 편입(염모·탈모·여드름·제모)", c: "--s2" }] });
+chart("c2", { type: "line", rows: D.q2_function_share, max: 80, step: 20, unit: "%", label: "기능별 비중. 2026년 주름 개선 66.6%, 미백 64.9%, 자외선 차단 19.1%.",
+  series: [{ k: "whitening", name: "미백", c: "--s1", dy: 9 }, { k: "wrinkle", name: "주름 개선", c: "--s2", dy: -7 }, { k: "uv", name: "자외선 차단", c: "--s3" }] });
+chart("c3", { type: "bar", rows: D.q3_concentration.filter((r) => r.year >= 2016), max: 5000, step: 1000, marks: [2016, 2023, 2026], label: "보고 업체 수. 2023년 2,594곳에서 2026년 4,089곳으로 늘었다.",
+  series: [{ k: "existing_companies", name: "기존 업체", c: "--s1" }, { k: "new_companies", name: "처음 보고한 업체", c: "--s2" }] });
+chart("c4", { type: "line", rows: D.q3_concentration, max: 25, step: 5, unit: "%", first: true, label: "상위 10개 업체 비중. 2014년 23.0%에서 2026년 13.3%로 낮아졌다.", series: [{ k: "top10_share", name: "상위 10개 업체", c: "--s1" }] });
+chart("c5", { type: "line", rows: D.x1_uv_level, max: 80, step: 20, unit: "%", label: "자외선 차단 보고 중 SPF50+는 2026년 68.9%, PA++++는 59.0%.",
+  series: [{ k: "spf50plus", name: "SPF50+", c: "--s1" }, { k: "pa4", name: "PA++++", c: "--s2" }] });
+</script>
+</body>
+</html>
